@@ -35,7 +35,7 @@ RUN sudo chmod -R a+w /var/lib/gems/ /usr/local/bin
 ENV M2_HOME=/usr/local/apache-maven
 ENV MAVEN_OPTS=-Xmx2048m
 ENV PATH=$M2_HOME/bin:$PATH
-ENV MAVEN_VERSION=3.10.1
+ENV MAVEN_VERSION=3.10.2
 ENV PATH=/opt/apache-maven/bin:$PATH
 RUN dl_URL="https://dlcdn.apache.org/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" && \
 	curl -sSL --fail --retry 3 $dl_URL -o apache-maven.tar.gz && \
@@ -45,7 +45,7 @@ RUN dl_URL="https://dlcdn.apache.org/maven/maven-3/${MAVEN_VERSION}/binaries/apa
 	mvn --version && \
 	mkdir -p /home/circleci/.m2
 
-ENV GRADLE_VERSION=9.8.2
+ENV GRADLE_VERSION=9.9.3
 ENV PATH=$PATH:/usr/local/gradle-${GRADLE_VERSION}/bin
 RUN URL=https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip && \
 	curl -sSL -o /tmp/gradle.zip $URL && \
@@ -85,12 +85,12 @@ RUN echo y | ${CMDLINE_TOOLS_ROOT}/sdkmanager "platforms;android-34" && \
 RUN echo y | ${CMDLINE_TOOLS_ROOT}/sdkmanager "extras;android;m2repository" && \
 	echo y | ${CMDLINE_TOOLS_ROOT}/sdkmanager "extras;google;m2repository" && \
 	echo y | ${CMDLINE_TOOLS_ROOT}/sdkmanager "extras;google;google_play_services" && \
-    sudo gem install fastlane --version 2.241.2 --no-document && \
+    sudo gem install fastlane --version 2.242.0 --no-document && \
 	curl -sL https://firebase.tools | bash
 
 # Install Google Cloud CLI
 # Latest gcloud version can be found here: https://cloud.google.com/sdk/docs/release-notes
-ENV GCLOUD_VERSION=593.0.0-0
+ENV GCLOUD_VERSION=594.0.1-0
 RUN curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add - && \
 	sudo add-apt-repository "deb https://packages.cloud.google.com/apt cloud-sdk main" && \
 	sudo apt-get update && sudo apt-get install -y google-cloud-cli=${GCLOUD_VERSION} && \
