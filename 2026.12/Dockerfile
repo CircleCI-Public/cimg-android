@@ -37,7 +37,7 @@ ENV MAVEN_OPTS=-Xmx2048m
 ENV PATH=$M2_HOME/bin:$PATH
 ENV MAVEN_VERSION=3.10.2
 ENV PATH=/opt/apache-maven/bin:$PATH
-RUN dl_URL="https://dlcdn.apache.org/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" && \
+RUN dl_URL="https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" && \
 	curl -sSL --fail --retry 3 $dl_URL -o apache-maven.tar.gz && \
 	sudo tar -xzf apache-maven.tar.gz -C /opt/ && \
 	rm apache-maven.tar.gz && \
