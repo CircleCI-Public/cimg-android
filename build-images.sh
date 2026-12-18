@@ -2,7 +2,7 @@
 # Do not edit by hand; please use build scripts/templates to make changes
 set -eo pipefail
 
-docker build --file 2026.11/Dockerfile -t cimg/android:2026.11.4 -t cimg/android:2026.11 --platform linux/amd64 --push .
-docker build --file 2026.11/ndk/Dockerfile -t cimg/android:2026.11.4-ndk -t cimg/android:2026.11-ndk --platform linux/amd64 --push .
-docker build --file 2026.11/node/Dockerfile -t cimg/android:2026.11.4-node -t cimg/android:2026.11-node --platform linux/amd64 --push .
-docker build --file 2026.11/browsers/Dockerfile -t cimg/android:2026.11.4-browsers -t cimg/android:2026.11-browsers --platform linux/amd64 --push .
+docker build --file 2026.12/Dockerfile -t cimg/android:2026.12.1 -t cimg/android:2026.12 --platform linux/amd64 --push .
+docker build --file 2026.12/ndk/Dockerfile -t cimg/android:2026.12.1-ndk -t cimg/android:2026.12-ndk --platform linux/amd64 --push .
+docker build --file 2026.12/node/Dockerfile -t cimg/android:2026.12.1-node -t cimg/android:2026.12-node --platform linux/amd64 --push .
+docker build --file 2026.12/browsers/Dockerfile -t cimg/android:2026.12.1-browsers -t cimg/android:2026.12-browsers --platform linux/amd64 --push .
