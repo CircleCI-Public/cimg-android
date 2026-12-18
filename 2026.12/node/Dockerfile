@@ -11,6 +11,7 @@ RUN curl -sSL "https://raw.githubusercontent.com/CircleCI-Public/cimg-node/main/
 	curl -L -o node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${ARCH}.tar.xz" && \
 	sudo tar -xJf node.tar.xz -C /usr/local --strip-components=1 && \
 	rm node.tar.xz nodeAliases.txt && \
-	sudo ln -s /usr/local/bin/node /usr/local/bin/nodejs
+	sudo ln -s /usr/local/bin/node /usr/local/bin/nodejs && \
+	node --version
 
 RUN sudo npm install -g yarn pnpm
